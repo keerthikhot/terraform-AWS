@@ -1,7 +1,7 @@
 #KEY PAIR
 
 resource "aws_key_pair" "aws_key" {
-  key_name   = "aws_key"
+  key_name   = "${var.env}_aws_key"
   public_key = file("${path.module}/../keys/aws_key.pub")
 }
 
@@ -12,7 +12,7 @@ resource "aws_default_vpc" "default" {}
 #SECURITY GROUP
 
 resource "aws_security_group" "mySG" {
-  name = "mySG"
+  name = "${var.env}_mySG"
   description = "SG to default VPC"
   vpc_id = aws_default_vpc.default.id
 
@@ -49,6 +49,7 @@ resource "aws_security_group" "mySG" {
 
   tags = {
     Name = "mySG"
+    Environment = var.env
   }
 }
 
@@ -56,8 +57,7 @@ resource "aws_security_group" "mySG" {
 
 resource "aws_instance" "myinstance" {
     for_each = tomap({
-        myinstance1 = var.instance_type
-        myinstance2 = var.instance_type
+        mynewinstance1 = var.instance_type
     })
 
     ami = var.ami
@@ -73,5 +73,6 @@ resource "aws_instance" "myinstance" {
 
     tags = {
         Name = each.key
+        Environment = var.env
     }
 }

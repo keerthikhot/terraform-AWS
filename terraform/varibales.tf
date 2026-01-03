@@ -17,3 +17,8 @@ variable "root_block_device" {
   default = "gp3"
   type = string
 }
+
+variable "env" {
+  default = "dev"
+  type = string
+}
